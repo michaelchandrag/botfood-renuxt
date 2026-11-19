@@ -1,22 +1,36 @@
 <template>
-  <div id="header-main" class="fixed top-0 bg-white h-screen pt-2 sidebar-group">
-    <div id="header-content" class="flex justify-between items-center" :class="showNav ? '' : 'pb-8'">
+  <div>
+    <!-- Top bar: hanya di bawah 1024px (mobile & tablet) -->
+    <div class="sidebar-topbar lg:hidden fixed top-0 inset-x-0 h-16 bg-white flex items-center justify-between px-4 shadow-sm">
       <nuxt-link to="/">
-        <img src="~/assets/svg/logo.svg" class="h-6" alt="" />
+        <img src="~/assets/svg/logo.svg" class="h-6" alt="Botfood" />
       </nuxt-link>
-      <div class="w-1/2 flex md:hidden flex-row-reverse cursor-pointer nav-toggle-mobile">
-        <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg"
-          @click.prevent="showNav = !showNav">
-          <rect width="24" height="4" transform="matrix(-1 0 0 1 24 0)" fill="#d2d2d2" />
-          <rect width="24" height="4" transform="matrix(-1 0 0 1 24 14)" fill="#d2d2d2" />
-          <rect width="18" height="4" transform="matrix(-1 0 0 1 24 7)" fill="#d2d2d2" />
+      <button type="button" class="p-2 -mr-2 focus:outline-none" aria-label="Buka menu" @click.prevent="showNav = true">
+        <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="4" transform="matrix(-1 0 0 1 24 0)" fill="#9ca3af" />
+          <rect width="24" height="4" transform="matrix(-1 0 0 1 24 14)" fill="#9ca3af" />
+          <rect width="18" height="4" transform="matrix(-1 0 0 1 24 7)" fill="#9ca3af" />
         </svg>
-      </div>
+      </button>
     </div>
 
+    <!-- Overlay saat drawer terbuka -->
+    <div v-show="showNav" class="sidebar-overlay lg:hidden fixed inset-0 bg-black bg-opacity-40" @click="showNav = false"></div>
 
+    <!-- Sidebar: statis di desktop, drawer geser di mobile/tablet -->
+    <aside id="header-main"
+      class="sidebar-group fixed top-0 left-0 bg-white h-screen px-6 pt-8 pb-10 transition-transform duration-300 ease-in-out lg:translate-x-0"
+      :class="showNav ? 'translate-x-0 shadow-xl' : '-translate-x-full'">
+      <div class="flex justify-between items-center pb-8">
+        <nuxt-link to="/">
+          <img src="~/assets/svg/logo.svg" class="h-6" alt="Botfood" />
+        </nuxt-link>
+        <button type="button" class="lg:hidden p-2 -mr-2 text-gray-500 focus:outline-none" aria-label="Tutup menu" @click.prevent="showNav = false">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+        </button>
+      </div>
 
-    <div class="mt-2" :class="showNav ? 'show-sidebar-mobile' : 'hide-sidebar-mobile'">
+    <div>
       <select @change="onChange($event)" v-model="valueDropdown" v-show="!this.$store.state.user.user.is_master"
         id="countries"
         class="border mb-5 mt-3 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
@@ -79,6 +93,7 @@
         </li>
       </ul>
     </div>
+    </aside>
   </div>
 </template>
 
@@ -101,7 +116,17 @@ export default {
   watch: {
     '$store.state.user.user.user_brands': function () {
       this.handleUserBrand()
+    },
+    showNav (open) {
+      // kunci scroll halaman saat drawer terbuka
+      document.body.style.overflow = open ? 'hidden' : ''
+    },
+    $route () {
+      this.showNav = false
     }
+  },
+  beforeDestroy () {
+    document.body.style.overflow = ''
   },
   computed: {
     user() {

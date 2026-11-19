@@ -1,6 +1,6 @@
 <template>
   <div>
-    <client-only><left-sidebar class="px-6 pt-8" /></client-only>
+    <client-only><left-sidebar /></client-only>
 
     <div class="bg-gray-200 wrapper-content">
       <div class="flex items-center gap-4 cursor-pointer" @click.prevent="$router.push('/outlet')">

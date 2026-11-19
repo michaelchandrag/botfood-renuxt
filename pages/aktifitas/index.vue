@@ -1,8 +1,8 @@
 <template>
   <div>
-    <client-only><left-sidebar class="px-6 pt-8" /></client-only>
+    <client-only><left-sidebar /></client-only>
     <div class="bg-gray-200 wrapper-content">
-      <client-only><header-navbar class="hidden md:block"></header-navbar></client-only>
+      <client-only><header-navbar class="hidden lg:block"></header-navbar></client-only>
       <div class="content-head">
         <div class="content-head-title mb-2">
           <h1 class="text-title text-left text-2xl font-extrabold tracking-wider text-gray-900">Aktifitas</h1>

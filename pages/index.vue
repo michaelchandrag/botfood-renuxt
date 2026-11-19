@@ -1,9 +1,9 @@
 <template>
   <div>
-    <client-only><left-sidebar class="px-6 pt-8" /></client-only>
+    <client-only><left-sidebar /></client-only>
 
     <div class="bg-gray-200 wrapper-content">
-      <client-only><header-navbar class="hidden md:block"></header-navbar></client-only>
+      <client-only><header-navbar class="hidden lg:block"></header-navbar></client-only>
       <div v-if="showInfo"
         class="bg-teal-100 border-t-4 border-teal-500 rounded-b text-teal-900 px-4 py-3 shadow-md mb-3" role="alert">
         <div class="flex">
