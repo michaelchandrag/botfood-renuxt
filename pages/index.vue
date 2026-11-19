@@ -22,7 +22,7 @@
       </div>
       <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
         <span class="text-title">Laporan Terkini</span>
-        <div class="mr-6">
+        <div class="md:mr-6">
           <button v-if="isDownload"
             class="w-full cursor-not-allowed rounded-lg px-7 py-3 bg-gray-600 text-white focus:outline-none">
             <span class="animate-spin">Downloading . . .</span>
@@ -51,7 +51,7 @@
 
       <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
         <span class="text-title">Laporan Outlet</span>
-        <div class="mr-6">
+        <div class="md:mr-6">
           <button v-if="isDownloadATP"
             class="w-full cursor-not-allowed rounded-lg px-7 py-3 bg-gray-600 text-white focus:outline-none">
             <span class="animate-spin">Downloading . . .</span>
@@ -112,8 +112,8 @@
                   class="hover:bg-gray-200 text-center border-b rounded-fds hover:border-white">
                   <td class="p-4 text-text">{{ li.branch_name }}</td>
                   <td class="p-4 text-text">
-                    <div class="grid grid-cols-3 -mx-3">
-                      <div v-for="item in li.items" :key="item.item_name" class="flex gap-4 p-6 rounded-fd">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 -mx-3">
+                      <div v-for="item in li.items" :key="item.item_name" class="flex gap-4 p-3 sm:p-6 rounded-fd">
                         <div>
                           <span>{{ item.item_name }}</span>
                           <div>

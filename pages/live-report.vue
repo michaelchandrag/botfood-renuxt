@@ -155,7 +155,7 @@
         </div>
       </div>
 
-      <div v-if="data.branch_channels && data.items" class="grid grid-cols-2 gap-x-4 mt-2">
+      <div v-if="data.branch_channels && data.items" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
         <div class="rounded-fd bg-white border p-4">
           <div class="flex items-center gap-x-1">
             <div v-if="animateOutlet.length" class="
@@ -318,6 +318,12 @@ export default {
       liveOutletNew: [],
       slickOptions: {
         slidesToShow: 4,
+        // slick: breakpoint = max-width
+        responsive: [
+          { breakpoint: 1280, settings: { slidesToShow: 3 } },
+          { breakpoint: 1024, settings: { slidesToShow: 2 } },
+          { breakpoint: 640, settings: { slidesToShow: 1 } },
+        ],
         arrows: false,
         autoplay: true,
         infinite: true,
