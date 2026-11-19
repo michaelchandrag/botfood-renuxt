@@ -1,11 +1,8 @@
 <template>
-  <div
-    style="padding: 32px; margin-bottom: 16px"
-    class="bg-white rounded-fd items-center"
-  >
+  <div class="bg-white rounded-fd items-center p-4 sm:p-8 mb-4">
     <form @submit.prevent="saveBranchsUser()">
       <div class="w-full gap-x-4">
-        <div class="grid mt-4 grid-cols-2 w-full gap-4">
+        <div class="grid mt-4 grid-cols-1 sm:grid-cols-2 w-full gap-4">
           <div>
             <label class="text-sm text-gray-500" for="">Nama</label>
             <input
@@ -13,6 +10,7 @@
               required
               class="py-2 mt-1 px-3 border border-gray-300 rounded-lg w-full focus:outline-none"
               v-model="user.name"
+              autocomplete="off"
               placeholder="Masukkan Nama"
             />
           </div>
@@ -23,6 +21,8 @@
               required
               class="py-2 mt-1 px-3 border border-gray-300 rounded-lg w-full focus:outline-none"
               v-model="user.phone_number"
+              inputmode="numeric"
+              autocomplete="off"
               placeholder="Masukkan Nomor Telepon (cth: 628781111111)"
             />
           </div>
@@ -34,6 +34,7 @@
               required
               class="py-2 mt-1 px-3 border border-gray-300 rounded-lg w-full focus:outline-none"
               v-model="user.password"
+              autocomplete="new-password"
               placeholder="****** (6 digit karakter)"
             />
             <span v-if="passwordError" class="text-xs text-red-500">
@@ -48,10 +49,11 @@
               required
               class="py-2 mt-1 px-3 border border-gray-300 rounded-lg w-full focus:outline-none"
               v-model="user.confirm_password"
+              autocomplete="new-password"
               placeholder="******"
             />
             <span
-              v-if="user.confirm_password.length > 1 && user.confirm_password !== user.password"
+              v-if="confirmPasswordError"
               class="text-xs text-red-500"
             >
               * Konfirmasi Password tidak sama
@@ -71,7 +73,7 @@
           <tbody>
             <tr class="border-b">
               <td class="text-left text-text px-4 py-2 rounded-l-fds">
-                <div class="w-1/2">
+                <div class="w-full sm:w-1/2">
                   <input
                     type="text"
                     class="py-2 mt-1 px-3 text-sm border border-gray-300 rounded-lg w-full focus:outline-none"
@@ -137,8 +139,8 @@
         <client-only>
           <button
             type="submit"
-            :disabled="passwordError"
-            class="w-full h-10 mt-4 rounded-lg text-white bg-green-food"
+            :disabled="passwordError || confirmPasswordError"
+            class="w-full h-10 mt-4 rounded-lg text-white bg-green-food disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Simpan
           </button>
@@ -156,66 +158,62 @@ export default {
       user: {
         username: "",
         name: "",
+        phone_number: "",
         password: "",
         confirm_password: "",
       },
       isLoadingBranch: false,
       isLoading: false,
-      passwordError: false,
       branchs: [],
-      filtered: [],
-      selectAll: false,
       search: "",
     };
+  },
+  computed: {
+    filtered() {
+      const keyword = (this.search || "").trim().toLowerCase();
+      if (!keyword) return this.branchs;
+      return this.branchs.filter(
+        (b) => b.branch_name && b.branch_name.toLowerCase().includes(keyword)
+      );
+    },
+    // dihitung dari data, jadi selalu sinkron dengan filter & checklist per outlet
+    selectAll() {
+      return (
+        this.filtered.length > 0 &&
+        this.filtered.every((b) => b.user_branch_is_active === 1)
+      );
+    },
+    passwordError() {
+      const p = this.user.password || "";
+      return p.length > 0 && !/^[0-9]+$/.test(p);
+    },
+    confirmPasswordError() {
+      const c = this.user.confirm_password || "";
+      return c.length > 0 && c !== this.user.password;
+    },
   },
   mounted() {
     this.getBranchs();
   },
-  watch: {
-    search: {
-      handler(r) {
-        this.filteredBranchs(r);
-      },
-    },
-    user: {
-      handler(r) {
-        const numbers = /^[0-9]+$/;
-        if (r.password.length > 1) {
-          if (r.password.match(numbers)) {
-            this.passwordError = false;
-          } else {
-            this.passwordError = true;
-          }
-        }
-      },
-      deep: true,
-    },
-  },
   methods: {
-    filteredBranchs(keyword) {
-      const filtered = [];
-      this.branchs.forEach((data) => {
-        if (data.branch_name) {
-          if (data.branch_name.toLowerCase().includes(keyword.toLowerCase())) {
-            filtered.push(data);
-          }
-        }
-      });
-      return (this.filtered = filtered);
-    },
+    // Pilih Semua hanya berlaku untuk outlet yang sedang tampil (hasil filter)
     selectAllAction() {
-      this.selectAll = !this.selectAll;
-      const value = this.selectAll ? 1 : 0;
+      const value = this.selectAll ? 0 : 1;
       this.filtered.forEach((b) => {
         b.user_branch_is_active = value;
       });
+    },
+    normalizeBranchs(list) {
+      return (list || []).map((b) => ({
+        ...b,
+        user_branch_is_active: Number(b.user_branch_is_active) === 1 || b.user_branch_is_active === true ? 1 : 0,
+      }));
     },
     async getBranchs(id) {
       try {
         const res = await this.$axios.get("me/user_branchs");
         if (res.data.success) {
-          this.branchs = res.data.data;
-          this.filtered = this.branchs;
+          this.branchs = this.normalizeBranchs(res.data.data);
         }
       } catch (error) {}
     },
@@ -237,8 +235,9 @@ export default {
         }
       } catch (error) {
         this.isLoading = false;
-        if (error.response) {
-          error.response.data.errors.forEach((err) => {
+        const errors = error.response && error.response.data && error.response.data.errors;
+        if (Array.isArray(errors)) {
+          errors.forEach((err) => {
             this.$toast.error(err.code + " " + err.detail, { duration: 2000 });
           });
         }

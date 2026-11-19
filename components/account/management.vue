@@ -1,10 +1,7 @@
 <template>
-  <div
-    style="padding: 32px; margin-bottom: 16px"
-    class="bg-white rounded-fd items-center"
-  >
-    <div class="flex w-full gap-x-4">
-      <div class="w-8/12">
+  <div class="bg-white rounded-fd items-center p-4 sm:p-8 mb-4">
+    <div class="flex flex-col sm:flex-row w-full gap-3 sm:gap-x-4">
+      <div class="w-full sm:w-8/12">
         <client-only>
           <v-select
             :options="users"
@@ -25,7 +22,7 @@
         </client-only>
       </div>
 
-      <div class="w-4/12">
+      <div class="w-full sm:w-4/12">
         <client-only>
           <button
             @click.prevent="$router.push('/account/new')"
@@ -48,7 +45,7 @@
         <tbody>
           <tr class="border-b">
             <td class="text-left text-text px-4 py-2 rounded-l-fds">
-              <div class="w-1/2">
+              <div class="w-full sm:w-1/2">
                 <input
                   type="text"
                   class="py-2 mt-1 px-3 text-sm border border-gray-300 rounded-lg w-full focus:outline-none"
@@ -163,20 +160,29 @@ export default {
       searchUser: "",
       selectedUser: {},
       branchs: [],
-      filtered: [],
       isLoading: false,
       isLoadingBranch: false,
-      selectAll: false,
       search: "",
+      branchRequestId: 0,
     };
   },
-  computed: {},
-  watch: {
-    search: {
-      handler(r) {
-        this.filteredBranchs(r);
-      },
+  computed: {
+    filtered() {
+      const keyword = (this.search || "").trim().toLowerCase();
+      if (!keyword) return this.branchs;
+      return this.branchs.filter(
+        (b) => b.branch_name && b.branch_name.toLowerCase().includes(keyword)
+      );
     },
+    // dihitung dari data, jadi selalu sinkron dengan filter & checklist per outlet
+    selectAll() {
+      return (
+        this.filtered.length > 0 &&
+        this.filtered.every((b) => b.user_branch_is_active === 1)
+      );
+    },
+  },
+  watch: {
     selectedUser: {
       handler(r) {
         if (r === null) {
@@ -185,30 +191,24 @@ export default {
           this.getUserBranchs(r.user_id);
         }
       },
-      deep: true,
     },
   },
   mounted() {
     this.getUser();
   },
   methods: {
-    filteredBranchs(keyword) {
-      const filtered = [];
-      this.branchs.forEach((data) => {
-        if (data.branch_name) {
-          if (data.branch_name.toLowerCase().includes(keyword.toLowerCase())) {
-            filtered.push(data);
-          }
-        }
-      });
-      return (this.filtered = filtered);
-    },
+    // Pilih Semua hanya berlaku untuk outlet yang sedang tampil (hasil filter)
     selectAllAction() {
-      this.selectAll = !this.selectAll;
-      const value = this.selectAll ? 1 : 0;
+      const value = this.selectAll ? 0 : 1;
       this.filtered.forEach((b) => {
         b.user_branch_is_active = value;
       });
+    },
+    normalizeBranchs(list) {
+      return (list || []).map((b) => ({
+        ...b,
+        user_branch_is_active: Number(b.user_branch_is_active) === 1 || b.user_branch_is_active === true ? 1 : 0,
+      }));
     },
     async getUser(keyword) {
       if (keyword == undefined || keyword == null) keyword = "";
@@ -222,19 +222,20 @@ export default {
     },
     async getUserBranchs(id) {
       if (id == undefined || id == null) id = "";
+      // abaikan respons lama kalau user sudah ganti pilihan sebelum request selesai
+      const requestId = ++this.branchRequestId;
       try {
         this.isLoadingBranch = true;
         const res = await this.$axios.get("me/user_branchs?user_id=" + id);
+        if (requestId !== this.branchRequestId) return;
         this.isLoadingBranch = false;
 
         if (res.data.success) {
-          this.branchs = res.data.data;
-          this.filtered = this.branchs;
+          this.branchs = this.normalizeBranchs(res.data.data);
           this.search = "";
-          this.selectAll = false;
         }
       } catch (error) {
-        this.isLoadingBranch = false;
+        if (requestId === this.branchRequestId) this.isLoadingBranch = false;
       }
     },
 
