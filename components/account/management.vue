@@ -26,7 +26,7 @@
         <client-only>
           <button
             @click.prevent="$router.push('/account/new')"
-            class="w-full h-9 rounded-lg text-white bg-blue-500"
+            class="w-full h-10 rounded-lg text-white font-semibold bg-green-food"
           >
             Buat Akun
           </button>

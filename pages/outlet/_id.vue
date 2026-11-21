@@ -198,8 +198,8 @@
                     <td class="text-center p-4 rounded-l-fds">{{$moment(h.created_at).format('DD MMMM YYYY')}}</td>
                     <td class="text-center p-4">{{$moment(h.created_at).format('HH:mm')}}</td>
                     <td class="text-center p-4">
-                      <span v-if="h.is_open" class="text-green-500">Buka</span>
-                      <span v-if="!h.is_open" class="text-red-500">Tutup</span>
+                      <span v-if="h.is_open" class="status-pill status-pill--open">Buka</span>
+                      <span v-if="!h.is_open" class="status-pill status-pill--closed">Tutup</span>
                     </td>
                   </tr>
                 </tbody>

@@ -198,3 +198,102 @@
     max-width: 600px;
   }
 }
+/* ===== Tema 2026 =====
+   Warna mengikuti tailwind.config.js: canvas #F3F5F4, line #E2E7E4,
+   ink #17211C, muted #66736C, brand #029835, brand-tint #E7F4EB.
+   Hijau dipakai untuk aksi & status, bukan dekorasi. */
+body {
+  color: #17211C;
+  font-feature-settings: "tnum" 1; /* angka sejajar di tabel & statistik */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar */
+.nav-item {
+  position: relative;
+  color: #3F4A44;
+  font-weight: 500;
+  font-size: 14px;
+}
+.nav-item:hover {
+  background-color: #F3F5F4;
+  color: #17211C;
+}
+.nav-item--active,
+.nav-item--active:hover {
+  background-color: #E7F4EB;
+  color: #027A2B;
+  font-weight: 700;
+}
+.nav-item--active::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #029835;
+}
+.nav-item--child { font-size: 13.5px; }
+
+/* Kartu: garis tipis, tanpa bayangan */
+.wrapper-content .bg-white.rounded-fd,
+.wrapper-content .bg-white.rounded-md {
+  border: 1px solid #E2E7E4;
+}
+.wrapper-content .border-gray-300 { border-color: #E2E7E4; }
+.wrapper-content .border-b { border-color: #EDF0EE; }
+
+/* Tabel */
+.wrapper-content thead th {
+  color: #66736C;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.wrapper-content tbody tr.hover\:bg-gray-200:hover { background-color: #F6F8F7; }
+
+/* Tombol & input */
+.wrapper-content .bg-green-600,
+.wrapper-content .bg-green-food { background-color: #029835; }
+.wrapper-content button.bg-green-600:hover,
+.wrapper-content button.bg-green-food:hover { background-color: #027A2B; }
+.wrapper-content input:focus,
+.wrapper-content select:focus,
+.wrapper-content textarea:focus {
+  border-color: #029835;
+  box-shadow: 0 0 0 3px rgba(2, 152, 53, .15);
+  outline: none;
+}
+
+/* Tombol aksi kecil di tabel (Menu, Ubah Status, Detail) */
+.wrapper-content .text-xs.rounded-full.px-2 {
+  background-color: #fff;
+  border: 1px solid #DCE2DF;
+  color: #17211C;
+  font-weight: 600;
+  padding: 4px 10px;
+}
+.wrapper-content .text-xs.rounded-full.px-2:hover { border-color: #029835; color: #027A2B; }
+
+/* Label status Buka / Tutup */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.status-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.status-pill--open { background: #E7F4EB; color: #027A2B; }
+.status-pill--closed { background: #FDECEC; color: #C62828; }
+
+.text-title { font-weight: 700; letter-spacing: -0.01em; color: #17211C; }

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div style="background: #fafafa">
+    <div class="bg-canvas">
       <Nuxt />
     </div>
   </div>
@@ -40,7 +40,7 @@ export default {
 }
 .wrapper-content{
   overflow-x: hidden;
-  background-color: #E5E5E5 !important;
+  background-color: #F3F5F4 !important;
 }
 
 body::-webkit-scrollbar,

@@ -210,9 +210,9 @@
                       <span>{{formatRating(channel.rating)}}</span>
                     </td>
                     <td class="text-center text-text p-4">
-                      <span v-if="channel.is_open" class="text-green-500">Buka</span>
+                      <span v-if="channel.is_open" class="status-pill status-pill--open">Buka</span>
                       <span v-if="!channel.is_open">
-                        <span class="text-red-500">Tutup</span>
+                        <span class="status-pill status-pill--closed">Tutup</span>
                       </span>
                     </td>
                     <td class="text-center text-text p-4">

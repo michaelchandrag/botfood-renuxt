@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Top bar: hanya di bawah 1024px (mobile & tablet) -->
-    <div class="sidebar-topbar lg:hidden fixed top-0 inset-x-0 h-16 bg-white flex items-center justify-between px-4 shadow-sm">
+    <div class="sidebar-topbar lg:hidden fixed top-0 inset-x-0 h-16 bg-white flex items-center justify-between px-4 border-b border-line">
       <nuxt-link to="/">
         <img src="~/assets/svg/logo.svg" class="h-6" alt="Botfood" />
       </nuxt-link>
@@ -19,9 +19,9 @@
 
     <!-- Sidebar: statis di desktop, drawer geser di mobile/tablet -->
     <aside id="header-main"
-      class="sidebar-group fixed top-0 left-0 bg-white h-screen px-6 pt-8 pb-10 transition-transform duration-300 ease-in-out lg:translate-x-0"
+      class="sidebar-group fixed top-0 left-0 bg-white h-screen px-4 pt-7 pb-10 border-r border-line transition-transform duration-300 ease-in-out lg:translate-x-0"
       :class="showNav ? 'translate-x-0 shadow-xl' : '-translate-x-full'">
-      <div class="flex justify-between items-center pb-8">
+      <div class="flex justify-between items-center px-3 pb-7">
         <nuxt-link to="/">
           <img src="~/assets/svg/logo.svg" class="h-6" alt="Botfood" />
         </nuxt-link>
@@ -33,7 +33,7 @@
     <div>
       <select @change="onChange($event)" v-model="valueDropdown" v-show="!this.$store.state.user.user.is_master"
         id="countries"
-        class="border mb-5 mt-3 border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+        class="border mb-5 border-line bg-canvas text-ink text-sm font-semibold rounded-lg block w-full px-3 py-2.5">
         <option v-for="(a,i) in this.$store.state.user.user.user_brands" :value="a" :key="i">
           {{a.brand_name}}
         </option>
@@ -46,17 +46,17 @@
 
           <div :class="
             $route.name === menu.route
-              ? 'bg-green-food text-white'
-              : 'text-gray-900'
+              ? 'nav-item--active'
+              : ''
           " @click.prevent="
             !menu.child.length ? $router.push(menu.link) : openMenu(i)
-          " class="flex justify-between items-center p-3 rounded-lg mb-2">
-            <button>
+          " class="nav-item flex justify-between items-center px-3 py-2.5 rounded-lg mb-0.5">
+            <button class="flex items-center">
               <client-only>
                 <icon-base id="menu" :name="menu.icon" />
               </client-only>
               <span class="ml-2">{{ menu.label }}</span>
-              <span v-if="menu.isNew" class="ml-2 text-xs bg-red-500 text-white pl-1 pr-1">Baru!</span>
+              <span v-if="menu.isNew" class="ml-2 text-[11px] font-semibold leading-none bg-green-food text-white rounded-full px-2 py-1">Baru</span>
             </button>
 
             <div v-if="menu.child.length">
@@ -67,24 +67,16 @@
           </div>
           <div
             v-if="selectedMenu === i || $route.name.split('-')[0].toLowerCase() == menu.label.toLowerCase() || (menu.label.toLowerCase() == 'pengaturan' && $route.name.split('-')[0].toLowerCase() == 'setting') || (menu.label.toLowerCase() == 'pengaturan' && $route.name.split('-')[0].toLowerCase() == 'account') "
-            class="my-3">
+            class="mb-2">
             <ul>
               <li v-for="(child, ix) in menu.child" :key="ix" class="" v-show="child.isShow">
                 <div :class="
                   $route.name === child.route
-                    ? 'bg-green-food text-white'
-                    : 'text-gray-900'
-                " class="
-                    flex
-                    pl-10
-                    justify-between
-                    items-center
-                    p-3
-                    rounded-lg
-                    mb-3
-                  ">
+                    ? 'nav-item--active'
+                    : ''
+                " class="nav-item nav-item--child flex justify-between items-center pl-11 pr-3 py-2 rounded-lg mb-0.5">
                   <button @click.prevent="$router.push(child.link)">
-                    <span class="ml-2">{{ child.label }}</span>
+                    <span>{{ child.label }}</span>
                   </button>
                 </div>
               </li>
