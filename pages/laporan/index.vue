@@ -42,44 +42,18 @@
                   </div>
                 </div>
               </div>
-              <div class="w-2/12 xl:w-2/12 lg:w-2/12 cursor-pointer items-center relative p-2">
-                <div @click.prevent="channelDropdown?channelDropdown=false:channelDropdown=true"
-                  class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none">
-                  <div class="flex-auto">
-                    <span v-if="outletChannel=='GrabFood'">GrabFood</span>
-                    <span v-if="outletChannel=='GoFood'">GoFood</span>
-                    <span v-if="outletChannel=='ShopeeFood'">ShopeeFood</span>
-                    <span v-if="outletChannel=='TravelokaEats'">TravelokaEats</span>
-                    <span v-if="outletChannel==''">Semua</span>
-                  </div>
-                  <div>
-                    <svg class="float-right mt-2" width="8" height="5" viewBox="0 0 8 5" fill="none"
-                      xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M0.710051 1.71L3.30005 4.3C3.69005 4.69 4.32005 4.69 4.71005 4.3L7.30005 1.71C7.93005 1.08 7.48005 0 6.59005 0H1.41005C0.520051 0 0.0800515 1.08 0.710051 1.71Z"
-                        fill="#9E9E9E" />
-                    </svg>
-                  </div>
-
-                </div>
-                <div v-if="channelDropdown" class="absolute w-full shadow-sm rounded-b-fds" style="z-index:2;">
-                  <ul class="w-full border-gray-300">
-                    <li @click.prevent="channelDropdown=false,outletChannel='GrabFood',getData()"
-                      class="bg-white px-4 py-3 w-full">GrabFood</li>
-                    <li @click.prevent="channelDropdown=false,outletChannel='GoFood',getData()"
-                      class="bg-white px-4 py-3 w-full">GoFood</li>
-                    <li @click.prevent="channelDropdown=false,outletChannel='ShopeeFood',getData()"
-                      class="bg-white px-4 py-3 w-full">ShopeeFood</li>
-                    <li @click.prevent="channelDropdown=false,outletChannel='TravelokaEats',getData()"
-                      class="bg-white px-4 py-3 w-full">TravelokaEats</li>
-                    <li @click.prevent="channelDropdown=false,outletChannel=null,getData()"
-                      class="bg-white px-4 py-3 w-full rounded-b-lg">Semua</li>
-                  </ul>
-                </div>
+              <div class="w-full sm:w-6/12 xl:w-2/12 items-center relative p-2">
+                <filter-dropdown v-model="outletChannel" @change="getData()" :options="[
+                  { label: 'GrabFood', value: 'GrabFood' },
+                  { label: 'GoFood', value: 'GoFood' },
+                  { label: 'ShopeeFood', value: 'ShopeeFood' },
+                  { label: 'TravelokaEats', value: 'TravelokaEats' },
+                  { label: 'Semua', value: '' },
+                ]" />
               </div>
 
 
-              <div class="w-6/12 xl:w-3/12  lg:w-6/12 cursor-pointer items-center relative p-2">
+              <div class="w-full sm:w-6/12 xl:w-3/12 cursor-pointer items-center relative p-2">
                 <div @click.prevent="statusDropdown?statusDropdown=false:statusDropdown=true"
                   class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none">
                   {{date}}
@@ -93,7 +67,7 @@
                   </div>
 
                 </div>
-                <div v-if="statusDropdown" class="absolute -ml-24 right-0 shadow-sm rounded-b-fds">
+                <div v-if="statusDropdown" class="absolute right-0 mt-1 z-50 shadow-lg rounded-lg">
                   <client-only>
                     <date-picker class="w-64" style="z-index:2;" format="YYYY-MM-DD" :inline="true"
                       :maxDate="new Date()" v-model="date" autoclose="true" :disabledDates="disabledDates" />
@@ -101,29 +75,29 @@
                 </div>
               </div>
 
-              <div class="w-full xl:w-2/12 cursor-pointer items-center relative p-2">
+              <div class="w-full xl:w-2/12 items-center relative p-2">
                 <div class="">
                   <button v-if="isDownload"
-                    class="w-full cursor-not-allowed  rounded-fd py-4 border-2 border-gray-500 bg-gray-200 text-gray-500 focus:outline-none">
+                    class="w-full cursor-not-allowed  rounded-lg py-3 border-2 border-gray-500 bg-gray-200 text-gray-500 focus:outline-none">
                     <span class="animate-spin">Downloading . . .</span>
 
                   </button>
                   <button v-if="!isDownload"
-                    class="w-full rounded-fd py-4 border-2 border-green-food bg-green-200 text-green-food focus:outline-none"
+                    class="w-full rounded-lg py-3 border-2 border-green-food bg-green-200 text-green-food focus:outline-none"
                     @click.prevent="download()">
                     <span v-if="!isDownload">Download</span>
                   </button>
                 </div>
               </div>
-              <div class="w-full xl:w-2/12 cursor-pointer items-center relative p-2">
+              <div class="w-full xl:w-2/12 items-center relative p-2">
                 <div class="">
                   <button v-if="isDownloadRaw"
-                    class="w-full cursor-not-allowed  rounded-fd py-4 border-2 border-gray-500 bg-gray-200 text-gray-500 focus:outline-none">
+                    class="w-full cursor-not-allowed  rounded-lg py-3 border-2 border-gray-500 bg-gray-200 text-gray-500 focus:outline-none">
                     <span class="animate-spin">Downloading Data Mentah. . .</span>
 
                   </button>
                   <button v-if="!isDownloadRaw"
-                    class="w-full rounded-fd py-4 border-2 border-green-food bg-blue-200 text-green-food focus:outline-none"
+                    class="w-full rounded-lg py-3 border-2 border-green-food bg-blue-200 text-green-food focus:outline-none"
                     @click.prevent="downloadRaw()">
                     <span v-if="!isDownloadRaw">Download Data Mentah</span>
                   </button>

@@ -88,75 +88,11 @@
               relative
             "
           >
-            <div
-              @click.prevent="
-                itemStatusDropdown
-                  ? (itemStatusDropdown = false)
-                  : (itemStatusDropdown = true)
-              "
-              class="
-                border
-                flex
-                py-3
-                px-4
-                border-gray-300
-                rounded-lg
-                w-full
-                focus:outline-none
-              "
-            >
-              <div class="flex-auto">
-                <span v-if="itemStatus == true">Aktif</span>
-                <span v-if="itemStatus == false">Tidak Aktif</span>
-                <span v-if="itemStatus == null">Semua Status (Aktif/Tidak Aktif)</span>
-              </div>
-              <div>
-                <svg
-                  class="float-right mt-2"
-                  width="8"
-                  height="5"
-                  viewBox="0 0 8 5"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M0.710051 1.71L3.30005 4.3C3.69005 4.69 4.32005 4.69 4.71005 4.3L7.30005 1.71C7.93005 1.08 7.48005 0 6.59005 0H1.41005C0.520051 0 0.0800515 1.08 0.710051 1.71Z"
-                    fill="#9E9E9E"
-                  />
-                </svg>
-              </div>
-            </div>
-            <div
-              v-if="itemStatusDropdown"
-              class="absolute w-full shadow-sm rounded-b-fds"
-            >
-              <ul class="w-full border-gray-300">
-                <li
-                  @click.prevent="
-                    (itemStatusDropdown = false), (itemStatus = 1), getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  Aktif
-                </li>
-                <li
-                  @click.prevent="
-                    (itemStatusDropdown = false), (itemStatus = 0), getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  Tidak Aktif
-                </li>
-                <li
-                  @click.prevent="
-                    (itemStatusDropdown = false), (itemStatus = null), getData()
-                  "
-                  class="bg-white px-4 py-3 w-full rounded-b-lg"
-                >
-                  Semua Status (Aktif/Tidak Aktif)
-                </li>
-              </ul>
-            </div>
+            <filter-dropdown v-model="itemStatus" @change="getData()" :options="[
+              { label: 'Aktif', value: 1 },
+              { label: 'Tidak Aktif', value: 0 },
+              { label: 'Semua Status (Aktif/Tidak Aktif)', value: null },
+            ]" />
           </div>
 
           <div
@@ -218,128 +154,25 @@
               relative
             "
           >
-            <div
-              @click.prevent="
-                channelDropdown
-                  ? (channelDropdown = false)
-                  : (channelDropdown = true)
-              "
-              class="
-                border
-                flex
-                py-3
-                px-4
-                border-gray-300
-                rounded-lg
-                w-full
-                focus:outline-none
-              "
-            >
-              <div class="flex-auto">
-                <span v-if="outletChannel == 'GrabFood'">GrabFood</span>
-                <span v-if="outletChannel == 'GoFood'">GoFood</span>
-                <span v-if="outletChannel == 'ShopeeFood'">ShopeeFood</span>
-                <span v-if="outletChannel == 'AirAsiaFood'"
-                  >AirAsiaFood</span
-                >
-                <span v-if="outletChannel == 'ESBOrder'"
-                  >ESB Order</span
-                >
-                <span v-if="outletChannel == null">Semua Platform</span>
-              </div>
-              <div>
-                <svg
-                  class="float-right mt-2"
-                  width="8"
-                  height="5"
-                  viewBox="0 0 8 5"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M0.710051 1.71L3.30005 4.3C3.69005 4.69 4.32005 4.69 4.71005 4.3L7.30005 1.71C7.93005 1.08 7.48005 0 6.59005 0H1.41005C0.520051 0 0.0800515 1.08 0.710051 1.71Z"
-                    fill="#9E9E9E"
-                  />
-                </svg>
-              </div>
-            </div>
-            <div
-              v-if="channelDropdown"
-              class="absolute w-full shadow-sm rounded-b-fds"
-            >
-              <ul class="w-full border-gray-300">
-                <li
-                  @click.prevent="
-                    (channelDropdown = false),
-                      (outletChannel = 'GrabFood'),
-                      getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  GrabFood
-                </li>
-                <li
-                  @click.prevent="
-                    (channelDropdown = false),
-                      (outletChannel = 'GoFood'),
-                      getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  GoFood
-                </li>
-                <li
-                  @click.prevent="
-                    (channelDropdown = false),
-                      (outletChannel = 'ShopeeFood'),
-                      getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  ShopeeFood
-                </li>
-                <li
-                  @click.prevent="
-                    (channelDropdown = false),
-                      (outletChannel = 'AirAsiaFood'),
-                      getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  AirAsiaFood
-                </li>
-                <li
-                  v-if="brandSlug == 'grainsly'"
-                  @click.prevent="
-                    (channelDropdown = false),
-                      (outletChannel = 'ESBOrder'),
-                      getData()
-                  "
-                  class="bg-white px-4 py-3 w-full"
-                >
-                  ESBOrder
-                </li>
-                <li
-                  @click.prevent="
-                    (channelDropdown = false), (outletChannel = null), getData()
-                  "
-                  class="bg-white px-4 py-3 w-full rounded-b-lg"
-                >
-                  Semua Platform
-                </li>
-              </ul>
-            </div>
+            <filter-dropdown v-model="outletChannel" @change="getData()" :options="[
+              { label: 'GrabFood', value: 'GrabFood' },
+              { label: 'GoFood', value: 'GoFood' },
+              { label: 'ShopeeFood', value: 'ShopeeFood' },
+              { label: 'AirAsiaFood', value: 'AirAsiaFood' },
+              { label: 'ESBOrder', value: 'ESBOrder', hidden: brandSlug != 'grainsly' },
+              { label: 'Semua Platform', value: null },
+            ]" />
           </div>
 
-          <div class="w-full xl:w-2/12 cursor-pointer items-center relative">
+          <div class="w-full xl:w-2/12 p-2 items-center relative">
             <div class="">
               <button v-if="isDownload"
-                class="w-full cursor-not-allowed  rounded-fd py-4 border-2 border-gray-500 bg-gray-200 text-gray-500 focus:outline-none">
+                class="w-full cursor-not-allowed  rounded-lg py-3 border-2 border-gray-500 bg-gray-200 text-gray-500 focus:outline-none">
                 <span class="animate-spin">Downloading . . .</span>
 
               </button>
               <button v-if="!isDownload"
-                class="w-full rounded-fd py-4 border-2 border-green-food bg-green-200 text-green-food focus:outline-none"
+                class="w-full rounded-lg py-3 border-2 border-green-food bg-green-200 text-green-food focus:outline-none"
                 @click.prevent="download()">
                 <span v-if="!isDownload">Download</span>
               </button>

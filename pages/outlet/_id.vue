@@ -80,7 +80,7 @@
                   </svg>
                 </div>
               </div>
-              <div v-if="channelDropdown" class="absolute -ml-24 right-0 shadow-sm rounded-b-fds">
+              <div v-if="channelDropdown" class="absolute -ml-24 right-0 mt-1 z-50 shadow-lg rounded-lg">
                 <client-only>
                   <date-picker class="w-64 z-10" placeholder="MM/DD/YYYY" format="MM/dd/yyyy" :inline="true"
                     v-model="date" />
@@ -107,7 +107,7 @@
                 </div>
               </div>
 
-              <div v-if="channelDropdown" class="absolute -ml-24 right-0 shadow-sm rounded-b-fds">
+              <div v-if="channelDropdown" class="absolute -ml-24 right-0 mt-1 z-50 shadow-lg rounded-lg">
                 <client-only>
                   <date-picker placeholder="MM/DD/YYYY" class="w-64 z-10" format="MM/dd/yyyy" :inline="true"
                     v-model="date" />
@@ -136,7 +136,7 @@
                   </svg>
                 </div>
               </div>
-              <div v-if="itemDropdown" class="absolute w-full shadow-sm rounded-b-fds">
+              <div v-if="itemDropdown" class="absolute left-0 right-0 mx-2 mt-1 z-50 bg-white border border-line shadow-lg rounded-lg overflow-hidden">
                 <ul class="w-full h-64 overflow-auto border-gray-300 h-48">
                   <li @click.prevent="getItemHistory(l.item_id, l.item_name)" v-for="(l,i) in listItems" :key="i"
                     class="bg-white px-4 py-3 w-full border-b hover:bg-gray-200">{{l.item_name}}</li>
