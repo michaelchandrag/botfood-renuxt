@@ -41,7 +41,6 @@
             <outlet-overview :data="data.GoFood" channel="GoFood" />
             <outlet-overview :data="data.ShopeeFood" channel="ShopeeFood" />
             <outlet-overview v-if="brandSlug == 'grainsly'" :data="data.ESBOrder" channel="ESBOrder" />
-            <outlet-overview v-if="brandSlug != 'grainsly'" :data="data.AirAsiaFood" channel="AirAsiaFood" />
           </div>
           <div class="grid gap-4 mb-4 bg-white p-5 rounded-md sm:w-6/12">
             <outlet-channel-rating />

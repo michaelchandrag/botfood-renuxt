@@ -158,7 +158,6 @@
               { label: 'GrabFood', value: 'GrabFood' },
               { label: 'GoFood', value: 'GoFood' },
               { label: 'ShopeeFood', value: 'ShopeeFood' },
-              { label: 'AirAsiaFood', value: 'AirAsiaFood' },
               { label: 'ESBOrder', value: 'ESBOrder', hidden: brandSlug != 'grainsly' },
               { label: 'Semua Platform', value: null },
             ]" />
