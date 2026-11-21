@@ -7,8 +7,16 @@
 </template>
 
 <script>
+import { canAccess } from "~/lib/page-access";
+
 export default {
   middleware: "auth-ssr",
+  mounted() {
+    // cek level setelah data user dari localStorage terbaca (lihat middleware/auth-ssr.js)
+    if (!canAccess(this.$route.name, this.$store.state.user.user)) {
+      this.$router.replace("/error/403");
+    }
+  },
   created() {
     this.$axios.defaults.headers.common["Authorization"] =
       "Bearer " + this.$cookies.get("_tk");
