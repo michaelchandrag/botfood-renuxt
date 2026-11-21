@@ -81,7 +81,52 @@
 
           </div>
           <div class="mt-6">
-            <div class="table-responsive">
+            <!-- HP: daftar kartu, tanpa geser ke samping -->
+            <div class="md:hidden">
+              <div v-if="listLoading">
+                <div v-for="n in 4" :key="'sk'+n" class="py-4 border-b">
+                  <div class="h-4 w-2/3 bg-gray-300 animate-pulse rounded"></div>
+                  <div class="h-3 w-1/2 bg-gray-300 animate-pulse rounded mt-2"></div>
+                </div>
+              </div>
+              <template v-else>
+                <div v-if="data.branch_channels.length<=0" class="py-12 text-center text-muted">Data tidak tersedia</div>
+                <div v-for="(channel, index) in data.branch_channels" :key="'m'+channel.id" class="py-4 border-b">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <a :href="channel.shareable_link" target="_blank"
+                        class="font-semibold text-blue-600 hover:underline break-words">{{channel.name}}</a>
+                      <div class="flex items-center gap-2 text-sm text-muted mt-1">
+                        <span>{{channel.channel}}</span>
+                        <span v-if="channel.gobiz_is_connected == 1" class="text-green-food" title="Terhubung GoBiz"><i class="fas fa-check"></i></span>
+                        <span aria-hidden="true">|</span>
+                        <span>Rating {{formatRating(channel.rating)}}</span>
+                      </div>
+                    </div>
+                    <span v-if="channel.is_open" class="status-pill status-pill--open flex-none">Buka</span>
+                    <span v-else class="status-pill status-pill--closed flex-none">Tutup</span>
+                  </div>
+                  <div class="text-sm mt-2">
+                    <span class="text-muted">Item tersedia</span>
+                    <span class="font-semibold ml-1"
+                      :class="{'text-green-food': parseInt(channel.items_percentage)>=90, 'text-yellow-600': parseInt(channel.items_percentage)>=50&& parseInt(channel.items_percentage)<90 , 'text-red-600':parseInt(channel.items_percentage)<50}">
+                      {{`${channel.items_active}/${channel.items_total}`}} ({{parseInt(channel.items_percentage)}}%)
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    <button class="text-xs rounded-full px-2 py-1" @click.prevent="showItem(channel.id, index)">
+                      <i class="fas fa-eye"></i> Menu</button>
+                    <button v-if="channel.gobiz_is_connected == 1" class="text-xs rounded-full px-2 py-1"
+                      @click.prevent="handleOpenStatus(channel, false)"><i class="fas fa-store"></i> Ubah Status</button>
+                    <nuxt-link :to="'/outlet/'+channel.id" class="text-xs rounded-full px-2 py-1">Detail <i
+                        class="fas fa-ellipsis-h"></i></nuxt-link>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- tablet & desktop: tabel -->
+            <div class="table-responsive hidden md:block">
               <table class="table-auto w-full">
                 <thead class="border-b">
                   <tr>

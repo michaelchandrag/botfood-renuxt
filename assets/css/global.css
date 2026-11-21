@@ -53,6 +53,10 @@
 
 .table-responsive {
   overflow-x: auto;
+  /* Safari iOS kadang tidak menggambar isi area geser di dalam elemen overflow-x:hidden;
+     layer sendiri + momentum scroll mencegahnya */
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
 }
 
 .table-responsive table {
