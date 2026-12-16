@@ -13,7 +13,7 @@
 
       <div style="padding:24px 32px;" class="bg-white rounded-fd">
         <p class="mb-4 text-sm">
-          File export diproses di belakang layar. Status akan diperbarui otomatis, dan file tersimpan selama 7 hari.
+          File export diproses di belakang layar. Status diperbarui otomatis sesuai estimasi selesai, dan file tersimpan selama 7 hari.
         </p>
 
         <div v-if="isLoading" class="text-sm">Memuat data . . .</div>
@@ -39,6 +39,7 @@
                   <span class="px-2 py-1 rounded-full text-xs font-semibold" :class="statusClass(job.status)">
                     {{ statusLabel(job.status) }}
                   </span>
+                  <div v-if="job.eta_at" class="text-xs text-gray-500 mt-1">{{ etaLabel(job) }}</div>
                 </td>
                 <td class="py-3 text-right">
                   <button v-if="job.status === 'done'" :disabled="downloadingId === job.id"
@@ -77,16 +78,23 @@
       async getJobs() {
         try {
           const { data } = await this.$axios.get('me/report/export_jobs')
-          this.jobs = data.data
+          const now = Date.now()
+          this.jobs = data.data.map(job => ({
+            ...job,
+            eta_at: job.estimated_seconds_left !== null ? now + job.estimated_seconds_left * 1000 : null,
+          }))
         } catch (err) {
           this.$toast.error('Gagal memuat riwayat export', { duration: 3000 })
         } finally {
           this.isLoading = false
         }
-        // refresh otomatis selama masih ada export yang diproses
+        // cek ulang saat estimasi export tercepat selesai (min 30 detik, maks 5 menit), bukan polling terus-menerus
         clearTimeout(this.pollTimer)
-        if (this.jobs.some(job => ['pending', 'processing'].includes(job.status))) {
-          this.pollTimer = setTimeout(() => this.getJobs(), 5000)
+        const activeJobs = this.jobs.filter(job => ['pending', 'processing'].includes(job.status))
+        if (activeJobs.length) {
+          const secondsLeft = Math.min(...activeJobs.map(job => job.estimated_seconds_left || 0))
+          const delay = Math.min(Math.max(secondsLeft, 30), 300)
+          this.pollTimer = setTimeout(() => this.getJobs(), delay * 1000)
         }
       },
       async download(job) {
@@ -144,6 +152,12 @@
         }
         const prefix = prefixes[job.type] || 'export'
         return `${prefix}_${this.$moment(from).format('YYYY-MM-DD')}_${this.$moment(until).format('YYYY-MM-DD')}.xlsx`
+      },
+      etaLabel(job) {
+        if (job.estimated_seconds_left <= 0) {
+          return 'Sebentar lagi selesai'
+        }
+        return `Estimasi selesai ± ${this.$moment(job.eta_at).format('HH:mm')}`
       },
       statusLabel(status) {
         const labels = {
