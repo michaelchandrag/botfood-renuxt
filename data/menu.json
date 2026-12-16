@@ -62,6 +62,13 @@
         "level": [1,2]
       },
       {
+        "label": "Riwayat Export",
+        "isShow": true,
+        "route": "laporan-export",
+        "link": "/laporan/export",
+        "level": [1,2]
+      },
+      {
         "label": "Laporan Global",
         "isShow": false,
         "route": "laporan-global",

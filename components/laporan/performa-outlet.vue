@@ -82,54 +82,41 @@
             'YYYY-MM-DD 23:59:59') : '';
         }
       },
-      download() {
+      async download() {
         this.isDownload = true
-        var queryParams = {
-          start_date: this.$moment(this.filters.fromDate).format('YYYY-MM-DD 00:00:00'),
-          end_date: this.$moment(this.filters.untilDate).format('YYYY-MM-DD 23:59:59'),
-          xlsx: true
-        }
-        var queryParams = new URLSearchParams(queryParams).toString()
-        this.$axios({
-          method: 'GET',
-          url: `me/report/atp_period_export?${queryParams}`,
-          responseType: 'blob',
-        }).then(r => {
+        try {
+          await this.$axios.post('me/report/export_jobs', {
+            type: 'atp_period',
+            params: {
+              start_date: this.$moment(this.filters.fromDate).format('YYYY-MM-DD'),
+              end_date: this.$moment(this.filters.untilDate).format('YYYY-MM-DD'),
+            },
+          })
+          this.$toast.success('Export sedang diproses. Anda akan dialihkan ke halaman Riwayat Export dalam 3 detik.', { duration: 3000 })
+          setTimeout(() => this.$router.push('/laporan/export'), 3000)
+        } catch (err) {
+          const errors = err.response && err.response.data && err.response.data.errors
+          this.$toast.error(errors && errors.length ? errors[0].detail : 'Gagal membuat export', { duration: 4000 })
           this.isDownload = false
-          const url = window.URL.createObjectURL(new Blob([r.data], {
-            'content-type': "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-          }));
-          var fileLink = document.createElement('a');
-          fileLink.href = url;
-          fileLink.setAttribute('download', 'laporan-performa-outlet.xlsx');
-          document.body.appendChild(fileLink);
-          fileLink.click();
-        })
-      },
-      downloadRaw() {
-        this.isDownloadRaw = true
-        var queryParams = {
-          start_date: this.$moment(this.filters.fromDate).format('YYYY-MM-DD'),
-          end_date: this.$moment(this.filters.untilDate).format('YYYY-MM-DD'),
-          xlsx: true,
-          type: 'raw'
         }
-        var queryParams = new URLSearchParams(queryParams).toString()
-        this.$axios({
-          method: 'GET',
-          url: `me/report/atp_period_export?${queryParams}`,
-          responseType: 'blob',
-        }).then(r => {
+      },
+      async downloadRaw() {
+        this.isDownloadRaw = true
+        try {
+          await this.$axios.post('me/report/export_jobs', {
+            type: 'atp_raw',
+            params: {
+              start_date: this.$moment(this.filters.fromDate).format('YYYY-MM-DD'),
+              end_date: this.$moment(this.filters.untilDate).format('YYYY-MM-DD'),
+            },
+          })
+          this.$toast.success('Export sedang diproses. Anda akan dialihkan ke halaman Riwayat Export dalam 3 detik.', { duration: 3000 })
+          setTimeout(() => this.$router.push('/laporan/export'), 3000)
+        } catch (err) {
+          const errors = err.response && err.response.data && err.response.data.errors
+          this.$toast.error(errors && errors.length ? errors[0].detail : 'Gagal membuat export', { duration: 4000 })
           this.isDownloadRaw = false
-          const url = window.URL.createObjectURL(new Blob([r.data], {
-            'content-type': "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-          }));
-          var fileLink = document.createElement('a');
-          fileLink.href = url;
-          fileLink.setAttribute('download', 'laporan-performa-outlet-data-mentah.xlsx');
-          document.body.appendChild(fileLink);
-          fileLink.click();
-        })
+        }
       },
       disabledDates (date) {
         var now = new Date()

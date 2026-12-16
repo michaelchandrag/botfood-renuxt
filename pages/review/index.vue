@@ -1224,34 +1224,25 @@ export default {
         this.$toast.error("Gagal submit review. Silahkan coba kembali.", { duration: 2000 });
       }
     },
-    download() {
-      // console.log(this.filters)
+    async download() {
       this.isDownload = true;
-      var queryParams = {
-        n_comment: "",
-        from_created_at: this.filters.from_created_at,
-        until_created_at: this.filters.until_created_at,
-        rating: "",
-      };
-      var queryParams = new URLSearchParams(queryParams).toString();
-      this.$axios({
-        method: "GET",
-        url: `me/reviews/export?${queryParams}`,
-        responseType: "blob",
-      }).then((r) => {
+      try {
+        await this.$axios.post("me/report/export_jobs", {
+          type: "review",
+          params: {
+            n_comment: "",
+            from_created_at: this.filters.from_created_at,
+            until_created_at: this.filters.until_created_at,
+            rating: "",
+          },
+        });
+        this.$toast.success("Export sedang diproses. Anda akan dialihkan ke halaman Riwayat Export dalam 3 detik.", { duration: 3000 });
+        setTimeout(() => this.$router.push("/laporan/export"), 3000);
+      } catch (err) {
+        const errors = err.response && err.response.data && err.response.data.errors;
+        this.$toast.error(errors && errors.length ? errors[0].detail : "Gagal membuat export", { duration: 4000 });
         this.isDownload = false;
-        const url = window.URL.createObjectURL(
-          new Blob([r.data], {
-            "content-type":
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          })
-        );
-        var fileLink = document.createElement("a");
-        fileLink.href = url;
-        fileLink.setAttribute("download", "laporan-ulasan.xlsx");
-        document.body.appendChild(fileLink);
-        fileLink.click();
-      });
+      }
     },
     async getDataRecap() {
       try {
