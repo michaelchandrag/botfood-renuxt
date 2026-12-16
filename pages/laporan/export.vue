@@ -123,6 +123,7 @@
       },
       typeLabel(type) {
         const labels = {
+          activity: 'Aktifitas Item',
           atp_period: 'Performa Outlet - Rekap',
           atp_raw: 'Performa Outlet - Data Mentah',
           review: 'Ulasan',
@@ -133,6 +134,9 @@
         const p = job.params || {}
         if (job.type === 'review') {
           return [p.from_created_at, p.until_created_at]
+        }
+        if (job.type === 'activity') {
+          return [p.from_date, p.until_date]
         }
         return [p.start_date, p.end_date]
       },
@@ -149,6 +153,7 @@
           atp_period: 'laporan-performa-outlet',
           atp_raw: 'laporan-performa-outlet-data-mentah',
           review: 'laporan-ulasan',
+          activity: 'laporan-aktifitas',
         }
         const prefix = prefixes[job.type] || 'export'
         return `${prefix}_${this.$moment(from).format('YYYY-MM-DD')}_${this.$moment(until).format('YYYY-MM-DD')}.xlsx`

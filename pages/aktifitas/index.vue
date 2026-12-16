@@ -110,6 +110,7 @@
               <div class="flex gap-2">
                 <button @click.prevent="loadList(true)" type="button" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 rounded-lg text-sm py-2 px-4 w-full whitespace-nowrap">Filter</button>
                 <button type="button" @click.prevent="handleOpenMassal" class="focus:outline-none text-white bg-red-700 hover:bg-red-800 rounded-lg text-sm py-2 px-4 w-full whitespace-nowrap">Edit Massal</button>
+                <button type="button" @click.prevent="handleOpenExport" class="focus:outline-none text-white bg-blue-500 hover:bg-blue-400 rounded-lg text-sm py-2 px-4 w-full whitespace-nowrap">Export</button>
               </div>
             </div>
           </div>
@@ -161,6 +162,39 @@
               <Alert :typeAlert="'warning'" :textAlert="load.msg"/>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-overlay" v-if="openExport">
+      <div class="modal-dialog" @click.stop>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title font-bold">Export Aktifitas</h5>
+            <a href="#" @click.prevent="openExport = false" class="modal-close">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </a>
+          </div>
+          <form @submit.prevent="submitExport" class="w-full">
+            <div class="modal-body bg-white">
+              <div class="w-full mb-3">
+                <label class="block tracking-wide text-gray-900 text-xs font-bold mb-1">Tanggal Mulai</label>
+                <input v-model="exportForm.from_date" type="date" required :max="today" class="appearance-none block w-full bg-white text-gray-700 border border-gray-300 rounded py-2 px-3 leading-tight focus:outline-none focus:border-gray-500 text-sm">
+              </div>
+              <div class="w-full mb-3">
+                <label class="block tracking-wide text-gray-900 text-xs font-bold mb-1">Tanggal Akhir</label>
+                <input v-model="exportForm.until_date" type="date" required :min="exportForm.from_date" :max="today" class="appearance-none block w-full bg-white text-gray-700 border border-gray-300 rounded py-2 px-3 leading-tight focus:outline-none focus:border-gray-500 text-sm">
+              </div>
+              <p class="text-xs text-gray-500">Maksimal 31 hari. Filter Outlet, Item, Channel, Status, dan Alasan yang sedang dipilih ikut diterapkan.</p>
+            </div>
+            <div class="modal-footer bg-light">
+              <div class="flex justify-between w-full">
+                <button @click.prevent="openExport = false" type="button" class="focus:outline-none text-gray bg-gray-200 hover:bg-gray-300 rounded-lg text-sm py-2 px-4">Batal</button>
+                <button type="submit" :disabled="isExporting" class="focus:outline-none text-white bg-green-700 hover:bg-green-800 rounded-lg text-sm py-2 px-4">{{ isExporting ? 'Memproses . . .' : 'Export' }}</button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -279,6 +313,10 @@
           {key: 'ShopeeFood', text: 'ShopeeFood'},
           ],
         reasons: [],
+        openExport: false,
+        isExporting: false,
+        exportForm: {from_date: '', until_date: ''},
+        today: this.$moment().format('YYYY-MM-DD'),
         openMassal: false,
         massal:{
           outlet:'',
@@ -301,6 +339,36 @@
     },
     methods: {
       sleep, handleDropdownCustom, handlePaginateCustom, handleAlertCustom,
+
+      handleOpenExport() {
+        this.exportForm.from_date = this.filter.date;
+        this.exportForm.until_date = this.filter.date;
+        this.openExport = true;
+      },
+      async submitExport() {
+        this.isExporting = true;
+        try {
+          await this.$axios.post('me/report/export_jobs', {
+            type: 'activity',
+            params: {
+              from_date: this.exportForm.from_date,
+              until_date: this.exportForm.until_date,
+              branch_channel_name: this.filter.outlet,
+              item_name: this.filter.item,
+              branch_channel_channel: this.filter.channel,
+              n_reason: this.filter.reason,
+              reason: this.filter.reason_key,
+            },
+          });
+          this.openExport = false;
+          this.$toast.success('Export sedang diproses. Anda akan dialihkan ke halaman Riwayat Export dalam 3 detik.', { duration: 3000 });
+          setTimeout(() => this.$router.push('/laporan/export'), 3000);
+        } catch (err) {
+          const errors = err.response && err.response.data && err.response.data.errors;
+          this.$toast.error(errors && errors.length ? errors[0].detail : 'Gagal membuat export', { duration: 4000 });
+          this.isExporting = false;
+        }
+      },
 
       async loadList(is_load = false, from_pagination = false) {
         if(is_load) await this.handleLoad(true, '');
