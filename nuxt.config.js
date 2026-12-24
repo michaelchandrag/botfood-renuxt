@@ -1,3 +1,12 @@
+// Versi otomatis dari git commit hash saat build (tidak perlu edit manual).
+const { execSync } = require('child_process')
+let appVersion = 'dev'
+try {
+  appVersion = execSync('git rev-parse --short HEAD').toString().trim()
+} catch (e) {
+  appVersion = 'dev'
+}
+
 export default {
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
@@ -128,7 +137,9 @@ export default {
     locales: ['id']
   },
   env: {
-    goBaseUrl: process.env.GO_URL || 'https://goapi.botfood.id'
+    goBaseUrl: process.env.GO_URL || 'https://goapi.botfood.id',
+    appVersion: appVersion,
+    buildTime: new Date().toISOString()
   },
   // tailwindcss: {
   //   config: {

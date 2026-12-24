@@ -29,6 +29,9 @@
           <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
         </button>
       </div>
+      <div class="px-3 -mt-5 mb-4 text-[10px] leading-tight text-gray-400">
+        {{ appVersion }}<span v-if="buildLabel"> &middot; {{ buildLabel }}</span>
+      </div>
 
     <div>
       <select @change="onChange($event)" v-model="valueDropdown" v-show="!this.$store.state.user.user.is_master"
@@ -94,6 +97,8 @@ import menu from "@/data/menu";
 export default {
   data() {
     return {
+      appVersion: process.env.appVersion || '-',
+      buildTime: process.env.buildTime || '',
       menu,
       subMenuLaporan: false,
       showNav: false,
@@ -126,6 +131,10 @@ export default {
     },
     userLevel() {
       return this.user.is_master ? 1 : 2;
+    },
+    buildLabel() {
+      if (!this.buildTime) return ''
+      try { return this.$moment(this.buildTime).format('DD MMM YYYY HH:mm') } catch (e) { return this.buildTime }
     },
   },
 
