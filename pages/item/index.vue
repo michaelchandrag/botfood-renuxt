@@ -563,6 +563,7 @@
       </div>
       <div
         v-if="isShowIImage"
+        @click.self="isShowIImage = false"
         class="
           fixed
           top-0
@@ -589,11 +590,10 @@
                   sm:text-sm
                   px-3
                   py-1
-                  text-red-500
                   mb-4
-                  mr-4
-                  bg-white
-                  rounded-full rounded
+                  mr-0
+                  bg-red-500
+                  rounded-full
                   shadow-lg
                 "
               >
@@ -606,6 +606,7 @@
       </div>
       <div
         v-if="isShowIImage"
+        @click="isShowIImage = false"
         class="fixed top-0 bg-black opacity-20 left-0 z-20 w-screen h-screen"
       ></div>
     </div>

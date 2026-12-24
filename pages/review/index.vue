@@ -835,25 +835,19 @@
                       {{formatTags(review.tags)}}
                     </td>
                     <td class="text-center text-left p-4">
-                      <div v-if="review.images" style="display: flex; flex-direction: column;justify-content: space-between;gap: 10px;align-items: center;align-content: center;">
-                        <div
-                          v-for="foto in review.images"
-                        >
-                          <img
-                            style="width: 100%"
-                            :src="foto"
-                            alt=""
-                            @click="ShowModal(foto)"
-                          />
-                        </div>
+                      <div v-if="review.images && review.images.length" class="flex flex-wrap gap-2 justify-center">
+                        <img
+                          v-for="(foto, fi) in review.images"
+                          :key="fi"
+                          :src="foto"
+                          alt=""
+                          style="width: 50px; height: 50px;"
+                          class="rounded-md cursor-pointer object-cover"
+                          @click="ShowModal(foto)"
+                        />
                       </div>
                       <div v-else>
                         -
-                      </div>
-                      <div class="dialog" v-if="dialog" @click="toggleDialog()">
-                        <div class="dialog-content" >
-                          <img :src="imagePopUp"  />
-                        </div>
                       </div>
                     </td>
                     <td class="text-center text-left p-4">
@@ -1088,6 +1082,33 @@
         </div>
       </div>
       <div v-if="isShowSeamless" class="fixed top-0 bg-black opacity-20 left-0 z-20 w-screen h-screen"></div>
+      <div
+        v-if="dialog"
+        @click.self="dialog = false"
+        class="fixed top-0 flex items-center z-40 left-0 w-screen h-screen py-1 px-2"
+      >
+        <div
+          class="w-full max-w-2xl bg-white rounded-fds z-40 mx-auto max-h-full"
+          style="height: auto; overflow-y: auto"
+        >
+          <div class="p-4">
+            <div class="w-full flex justify-end">
+              <button
+                @click.prevent="dialog = false"
+                class="text-white text-xs sm:text-sm px-3 py-1 mb-4 mr-0 bg-red-500 rounded-full shadow-lg"
+              >
+                <i class="fas fa-times-circle"></i> Close
+              </button>
+            </div>
+            <img :src="imagePopUp" class="w-full rounded-md" />
+          </div>
+        </div>
+      </div>
+      <div
+        v-if="dialog"
+        @click="dialog = false"
+        class="fixed top-0 bg-black opacity-20 left-0 z-20 w-screen h-screen"
+      ></div>
 
   </div>
 </template>
