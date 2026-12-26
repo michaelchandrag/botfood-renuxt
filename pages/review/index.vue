@@ -188,7 +188,7 @@
                     : (filters.n_comment = 0,filters.n_images='');
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.n_comment === 0
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -208,7 +208,7 @@
                     : (filters.n_images = 0 , filters.n_comment='');
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.n_images === 0
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -228,7 +228,7 @@
                     : (filters.n_merchant_reply = '');
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.n_merchant_reply === 0
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -403,7 +403,7 @@
                     : (filters.in_tags.fresh = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.fresh === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -423,7 +423,7 @@
                     : (filters.in_tags.hygiene = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.hygiene === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -443,7 +443,7 @@
                     : (filters.in_tags.value = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.value === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -463,7 +463,7 @@
                     : (filters.in_tags.cutlery = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.cutlery === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -483,7 +483,7 @@
                     : (filters.in_tags.packaging = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.packaging === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -503,7 +503,7 @@
                     : (filters.in_tags.taste = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.taste === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -523,7 +523,7 @@
                     : (filters.in_tags.portion = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.portion === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -549,7 +549,7 @@
                     : (filters.in_tags.order = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.order === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -569,7 +569,7 @@
                     : (filters.in_tags.stock = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.stock === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -589,7 +589,7 @@
                     : (filters.in_tags.picture = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.picture === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -609,7 +609,7 @@
                     : (filters.in_tags.confirmation = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.confirmation === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -629,7 +629,7 @@
                     : (filters.in_tags.price = false);
                   getData();
                 "
-                class="border flex py-3 px-4 border-gray-300 rounded-lg w-full focus:outline-none flex justify-center"
+                class="border flex py-3 px-4 border-gray-300 rounded-lg w-auto lg:w-full focus:outline-none flex justify-center"
                 :style="
                   filters.in_tags.price === true
                     ? 'color:#029835 !important;border:1px #029835 solid;'
@@ -744,11 +744,7 @@
                       @click.prevent="sortPage('branch_channel_name')"
                     >
                       Nama Outlet<i
-                        :class="
-                          filters.sort_value === 'asc'
-                            ? 'fa-sort-amount-down'
-                            : 'fa-sort-amount-up'
-                        "
+                        :class="filters.sort_key==='branch_channel_name' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"
                       ></i>
                     </th>
@@ -763,11 +759,7 @@
                       @click.prevent="sortPage('created_at')"
                     >
                       Tanggal diulas<i
-                        :class="
-                          filters.sort_value === 'asc'
-                            ? 'fa-sort-amount-down'
-                            : 'fa-sort-amount-up'
-                        "
+                        :class="filters.sort_key==='created_at' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"
                       ></i>
                     </th>
@@ -782,11 +774,7 @@
                       @click.prevent="sortPage('ordered_at')"
                     >
                       Tanggal pesanan<i
-                        :class="
-                          filters.sort_value === 'asc'
-                            ? 'fa-sort-amount-down'
-                            : 'fa-sort-amount-up'
-                        "
+                        :class="filters.sort_key==='ordered_at' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"
                       ></i>
                     </th>
@@ -799,11 +787,7 @@
                       @click.prevent="sortPage('reviews.rating')"
                     >
                       Rating<i
-                        :class="
-                          filters.sort_value === 'asc'
-                            ? 'fa-sort-amount-down'
-                            : 'fa-sort-amount-up'
-                        "
+                        :class="filters.sort_key==='reviews.rating' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"
                       ></i>
                     </th>

@@ -170,14 +170,7 @@
                   "
                 >
                   Nama Outlet
-                  <i
-                    :class="
-                      sortValue === 'asc'
-                        ? 'fa-sort-amount-down'
-                        : 'fa-sort-amount-up'
-                    "
-                    class="fas"
-                  ></i>
+                  <i :class="sortKey==='branch_channel_name' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                 </th>
                 <th
                   class="py-4 text-text text-center cursor-pointer"
@@ -191,14 +184,7 @@
                   "
                 >
                   Channel
-                  <i
-                    :class="
-                      sortValue === 'asc'
-                        ? 'fa-sort-amount-down'
-                        : 'fa-sort-amount-up'
-                    "
-                    class="fas"
-                  ></i>
+                  <i :class="sortKey==='branch_channel_channel' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                 </th>
                 <th
                   class="py-4 text-text text-center cursor-pointer"
@@ -212,14 +198,7 @@
                   "
                 >
                   Nama Variant
-                  <i
-                    :class="
-                      sortValue === 'asc'
-                        ? 'fa-sort-amount-down'
-                        : 'fa-sort-amount-up'
-                    "
-                    class="fas"
-                  ></i>
+                  <i :class="sortKey==='name' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                 </th>
                 <th
                   class="py-4 text-text text-center cursor-pointer"
@@ -233,14 +212,7 @@
                   "
                 >
                   Kategori Variant
-                  <i
-                    :class="
-                      sortValue === 'asc'
-                        ? 'fa-sort-amount-down'
-                        : 'fa-sort-amount-up'
-                    "
-                    class="fas"
-                  ></i>
+                  <i :class="sortKey==='variant_category_name' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                 </th>
 
                 <th
@@ -255,14 +227,7 @@
                   "
                 >
                   Status
-                  <i
-                    :class="
-                      sortValue === 'asc'
-                        ? 'fa-sort-amount-down'
-                        : 'fa-sort-amount-up'
-                    "
-                    class="fas"
-                  ></i>
+                  <i :class="sortKey==='in_stock' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                 </th>
                 <th
                   class="py-4 text-text text-center cursor-pointer"
@@ -276,14 +241,7 @@
                   "
                 >
                   Harga
-                  <i
-                    :class="
-                      sortValue === 'asc'
-                        ? 'fa-sort-amount-down '
-                        : 'fa-sort-amount-up'
-                    "
-                    class="fas"
-                  ></i>
+                  <i :class="sortKey==='price' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                 </th>
               </tr>
             </thead>

@@ -126,37 +126,37 @@
                     <th class="py-4 text-text cursor-pointer"
                       :class="filters.sort_key==='branch_channel_name'?'filter':''"
                       @click.prevent="sortPage('branch_channel_name')">Nama Outlet<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='branch_channel_name' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='ordered_at'?'filter':''"
                       @click.prevent="sortPage('ordered_at')">Tanggal Pesanan<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='ordered_at' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='order_number'?'filter':''"
                       @click.prevent="sortPage('order_number')">Kode Pesanan<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='order_number' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='net_price'?'filter':''"
                       @click.prevent="sortPage('net_price')">Harga Total<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='net_price' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='shopping_price'?'filter':''"
                       @click.prevent="sortPage('shopping_price')">Harga Belanja<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='shopping_price' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='total_discounts'?'filter':''"
                       @click.prevent="sortPage('total_discounts')">Diskon<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='total_discounts' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='state'?'filter':''"
                       @click.prevent="sortPage('state')">Status<i
-                        :class="filters.sort_value==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"
+                        :class="filters.sort_key==='state' ? (filters.sort_value==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'"
                         class="fas ml-2"></i>
                     </th>
                     <!-- <th class="py-4 text-text cursor-pointer" :class="filters.sort_key==='state'?'filter':''" @click.prevent="sortKey='state', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData(true)">Kondisi<i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'"  class="fas"></i></th> -->

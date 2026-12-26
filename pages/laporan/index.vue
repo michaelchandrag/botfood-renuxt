@@ -149,7 +149,7 @@
                     <th class="py-4 text-text cursor-pointer" :class="sortKey==='name'?'filter':''"
                       @click.prevent="sortKey='name', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData()">
                       Nama Outlet
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='name' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
 
 
                     </th>
@@ -157,7 +157,7 @@
                       @click.prevent="sortKey='channel', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData()">
                       Channel
 
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='channel' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
 
 
                     </th>
@@ -168,7 +168,7 @@
                       @click.prevent="sortKey='active_time', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData()">
                       Outlet Aktif
 
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='active_time' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
 
 
                     </th>
@@ -177,7 +177,7 @@
                       @click.prevent="sortKey='outlet_item_not_active_time', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData()">
                       Menit Item Tidak Aktif (Rata-rata)
 
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='outlet_item_not_active_time' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
 
 
                     </th>

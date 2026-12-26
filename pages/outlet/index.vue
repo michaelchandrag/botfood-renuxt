@@ -133,30 +133,30 @@
                     <th class="py-4 text-text cursor-pointer" :class="sortKey==='name'?'filter':''"
                       @click.prevent="sortKey='name', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData(true)">
                       Nama Outlet
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='name' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="sortKey==='channel'?'filter':''"
                       @click.prevent="sortKey='channel', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData(true)">
                       Channel
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='channel' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="sortKey==='rating'?'filter':''"
                       @click.prevent="sortKey='rating', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData(true)">
                       Rating
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='rating' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="sortKey==='is_open'?'filter':''"
                       @click.prevent="sortKey='is_open', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData(true)">
                       Status
 
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='is_open' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
 
                     </th>
                     <th class="py-4 text-text cursor-pointer" :class="sortKey==='items_percentage'?'filter':''"
                       @click.prevent="sortKey='items_percentage', sortValue==='desc' ? sortValue='asc': sortValue='desc',getData(true)">
                       Item Tersedia
 
-                      <i :class="sortValue==='asc'? 'fa-sort-amount-down': 'fa-sort-amount-up'" class="fas"></i>
+                      <i :class="sortKey==='items_percentage' ? (sortValue==='asc' ? 'fa-sort-up' : 'fa-sort-down') : 'fa-sort text-gray-300'" class="fas ml-1"></i>
 
                     </th>
                     <th class="py-4 text-text">Aksi</th>
