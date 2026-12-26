@@ -302,7 +302,7 @@
             <div class="bg p-6 relative rounded-fd flex gap-10 items-center">
               <div class="absolute top-0 right-0">
                 <button @click.prevent="isShowItems=false"
-                  class="text-white text-xs sm:text-sm px-3 py-1 text-red-500 mt-4 mr-4 bg-white rounded-full rounded">
+                  class="text-white text-xs sm:text-sm px-3 py-1 mt-4 mr-4 bg-red-500 rounded-full shadow-lg">
                   <i class="fas fa-times-circle"></i> Close
                 </button>
               </div>
@@ -320,7 +320,29 @@
               </div>
 
             </div>
-            <div class="table-responsive">
+            <!-- MOBILE: kartu menu -->
+            <div class="lg:hidden mt-2">
+              <div v-if="listLoading" class="space-y-2">
+                <div v-for="n in 6" :key="n" class="h-16 bg-gray-100 rounded-fds animate-pulse"></div>
+              </div>
+              <div v-else-if="!items.items || items.items.length <= 0" class="text-center text-gray-400 py-8">
+                Data tidak tersedia
+              </div>
+              <div v-else class="space-y-2">
+                <div v-for="menu in items.items" :key="menu.id" class="border border-gray-200 rounded-fds p-3">
+                  <div class="flex justify-between items-start gap-2">
+                    <div class="font-semibold text-sm">{{ menu.name }}</div>
+                    <span v-if="menu.in_stock" class="text-green-500 text-xs font-medium flex-shrink-0">Aktif</span>
+                    <span v-else class="text-red-500 text-xs font-medium flex-shrink-0">Tidak Aktif</span>
+                  </div>
+                  <div class="text-sm mt-1">
+                    {{ $toIDR(menu.price) }}<span v-if="menu.selling_price"> &middot; Jual: {{ $toIDR(menu.selling_price) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- DESKTOP: tabel menu -->
+            <div class="table-responsive hidden lg:block">
               <table class="table-auto w-full mt-2">
                 <thead class="border-b">
                   <tr>

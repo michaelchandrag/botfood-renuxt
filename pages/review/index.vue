@@ -647,6 +647,18 @@
           <div class="mt-6">
             <!-- MOBILE: tampilan kartu (tabel disembunyikan < lg) -->
             <div class="lg:hidden">
+              <div class="mb-3">
+                <select
+                  class="w-full border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none bg-white"
+                  @change="filters.sort_key = $event.target.value.split('|')[0]; filters.sort_value = $event.target.value.split('|')[1]; getData(true)"
+                >
+                  <option value="created_at|desc">Urutkan: Terbaru</option>
+                  <option value="created_at|asc">Urutkan: Terlama</option>
+                  <option value="reviews.rating|desc">Rating tertinggi</option>
+                  <option value="reviews.rating|asc">Rating terendah</option>
+                  <option value="branch_channel_name|asc">Outlet A-Z</option>
+                </select>
+              </div>
               <div v-if="listLoading" class="space-y-3">
                 <div v-for="n in 5" :key="n" class="h-32 bg-gray-100 rounded-fds animate-pulse"></div>
               </div>

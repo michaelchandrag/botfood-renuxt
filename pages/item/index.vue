@@ -183,6 +183,18 @@
         <div class="h-6"></div>
         <!-- MOBILE: kartu -->
         <div class="lg:hidden">
+          <div class="mb-3">
+            <select
+              class="w-full border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none bg-white"
+              @change="sortKey = $event.target.value.split('|')[0]; sortValue = $event.target.value.split('|')[1]; getData(true)"
+            >
+              <option value="name|asc">Urutkan: Nama A-Z</option>
+              <option value="price|desc">Harga tertinggi</option>
+              <option value="price|asc">Harga terendah</option>
+              <option value="in_stock|desc">Status: Aktif dulu</option>
+              <option value="last_not_active_at|desc">Terakhir tidak aktif</option>
+            </select>
+          </div>
           <div v-if="listLoading" class="space-y-3">
             <div v-for="n in 5" :key="n" class="h-24 bg-gray-100 rounded-fds animate-pulse"></div>
           </div>
