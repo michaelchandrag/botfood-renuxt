@@ -128,7 +128,33 @@
 
         </div>
         <div class="h-6"></div>
-        <div class="table-responsive">
+        <!-- MOBILE: kartu -->
+        <div class="lg:hidden">
+          <div v-if="listLoading" class="space-y-3">
+            <div v-for="n in 5" :key="n" class="h-20 bg-gray-100 rounded-fds animate-pulse"></div>
+          </div>
+          <div v-else-if="!data.variants || data.variants.length <= 0" class="text-center text-gray-400 py-8">
+            Data tidak tersedia
+          </div>
+          <div v-else class="space-y-3">
+            <div
+              v-for="item in data.variants"
+              :key="item.id"
+              class="border border-gray-200 rounded-fds p-4"
+            >
+              <div class="flex justify-between items-start gap-2">
+                <div class="font-semibold text-sm">{{ item.name }}</div>
+                <span v-if="item.in_stock" class="text-green-500 text-xs font-medium flex-shrink-0">Tersedia</span>
+                <span v-else class="text-red-500 text-xs font-medium flex-shrink-0">Tidak Tersedia</span>
+              </div>
+              <div v-if="item.variant_category_name" class="text-xs text-gray-500 mt-1">{{ item.variant_category_name }}</div>
+              <div class="text-xs text-gray-500 mt-1">{{ item.branch_channel_name }} &middot; {{ item.branch_channel_channel }}</div>
+              <div class="text-sm mt-1">{{ $toIDR(item.price) }}</div>
+            </div>
+          </div>
+        </div>
+        <!-- DESKTOP: tabel -->
+        <div class="table-responsive hidden lg:block">
           <table class="table-auto w-full">
             <thead>
               <tr class="border-b">

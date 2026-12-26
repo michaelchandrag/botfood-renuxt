@@ -108,7 +108,41 @@
 
           </div>
           <div class="mt-6">
-            <div class="table-responsive">
+            <!-- MOBILE: kartu -->
+            <div class="lg:hidden">
+              <div v-if="listLoading" class="space-y-3">
+                <div v-for="n in 5" :key="n" class="h-24 bg-gray-100 rounded-fds animate-pulse"></div>
+              </div>
+              <div v-else-if="!data.branch_channel_availability_reports || data.branch_channel_availability_reports.length <= 0" class="text-center text-gray-400 py-8">
+                Data tidak tersedia
+              </div>
+              <div v-else class="space-y-3">
+                <div
+                  v-for="channel in data.branch_channel_availability_reports"
+                  :key="channel.id"
+                  class="border border-gray-200 rounded-fds p-4"
+                >
+                  <div class="font-semibold text-sm">{{ channel.branch_channel_name }}</div>
+                  <div class="text-xs text-gray-500 mt-1">{{ channel.branch_channel_channel }}</div>
+                  <div v-if="channel.timeline" class="text-xs text-gray-500 mt-1">Timeline: {{ channel.timeline }}</div>
+                  <div class="text-sm mt-2">
+                    <span class="text-gray-400">Durasi aktif:</span>
+                    <span v-if="$moment.duration(channel.active_time, 'seconds').hours() > 0">{{ $moment.duration(channel.active_time, "seconds").hours() }} jam </span>
+                    {{ $moment.duration(channel.active_time, "seconds").minutes() }} menit
+                  </div>
+                  <div class="text-sm mt-1">
+                    <span class="text-gray-400">Item tidak aktif:</span>
+                    <template v-if="channel.outlet_item_not_active_time < 0">0 menit</template>
+                    <template v-else>
+                      <span v-if="$moment.duration(channel.outlet_item_not_active_time, 'seconds').hours() > 0">{{ $moment.duration(channel.outlet_item_not_active_time, "seconds").hours() }} jam </span>
+                      {{ $moment.duration(channel.outlet_item_not_active_time, "seconds").minutes() }} menit
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- DESKTOP: tabel -->
+            <div class="table-responsive hidden lg:block">
               <table class="table-auto w-full">
                 <thead class="border-b">
                   <tr>

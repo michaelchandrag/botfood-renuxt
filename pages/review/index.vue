@@ -1445,12 +1445,6 @@ export default {
 };
 </script>
 <style>
-.review-table thead th {
-  position: sticky;
-  top: 0;
-  background: #fff;
-  z-index: 10;
-}
 .review-comment {
   display: -webkit-box;
   -webkit-line-clamp: 3;

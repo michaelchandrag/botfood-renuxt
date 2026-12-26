@@ -121,7 +121,31 @@
           <Loader v-if="load.status"/>
           <div v-bind:class="{ hidden: load.status }">
             <div v-if="activities && activities.length">
-              <div class="table-responsive">
+              <!-- MOBILE: kartu -->
+              <div class="lg:hidden space-y-3">
+                <div
+                  v-for="(activity, idx) in activities"
+                  :key="idx"
+                  class="border border-gray-200 rounded-fds p-4"
+                >
+                  <div class="font-semibold text-sm">{{ activity.branch_channel_name }}</div>
+                  <div class="text-xs text-gray-500 mt-1">{{ activity.branch_channel_channel }} &middot; {{ activity.item_name }}</div>
+                  <label class="block text-xs text-gray-400 mt-3 mb-1">Alasan</label>
+                  <div class="relative">
+                    <select v-model="activities[idx].reason" @change.prevent="handleUpdateItem('reason', idx)" :class="[(activity.process_reason === 1) ? 'bg-yellow-50' : ( (activity.process_reason === 2) ? 'bg-red-50' : 'bg-white' )]" class="appearance-none block w-full text-gray-700 border border-gray-300 rounded py-2 px-3 leading-tight focus:outline-none focus:border-gray-500 text-sm">
+                      <option value="">Pilih Alasan</option>
+                      <option v-if="activity.choices && activity.choices.length" v-for="choice in activity.choices" :value="choice.key">{{ choice.text }}</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                      <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                  </div>
+                  <label class="block text-xs text-gray-400 mt-3 mb-1">Keterangan</label>
+                  <input type="text" @change.prevent="handleUpdateItem('remarks', idx)" v-model="activities[idx].remarks" :class="[(activity.process_remarks === 1) ? 'bg-yellow-50' : ( (activity.process_remarks === 2) ? 'bg-red-50' : 'bg-white' )]" class="appearance-none block w-full text-gray-700 border border-gray-300 rounded py-2 px-3 leading-tight focus:outline-none focus:border-gray-500 text-sm" placeholder="Remark..">
+                </div>
+              </div>
+              <!-- DESKTOP: tabel -->
+              <div class="table-responsive hidden lg:block">
                 <table class="border-collapse table-auto w-full text-sm">
                   <thead>
                     <tr>

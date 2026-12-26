@@ -181,7 +181,48 @@
 
         </div>
         <div class="h-6"></div>
-        <div class="table-responsive">
+        <!-- MOBILE: kartu -->
+        <div class="lg:hidden">
+          <div v-if="listLoading" class="space-y-3">
+            <div v-for="n in 5" :key="n" class="h-24 bg-gray-100 rounded-fds animate-pulse"></div>
+          </div>
+          <div v-else-if="!data.items || data.items.length <= 0" class="text-center text-gray-400 py-8">
+            Data tidak tersedia
+          </div>
+          <div v-else class="space-y-3">
+            <div
+              v-for="item in data.items"
+              :key="item.id"
+              class="border border-gray-200 rounded-fds p-4 flex gap-3"
+            >
+              <img
+                :src="item.image_url"
+                style="width: 60px; height: 60px;"
+                class="rounded-md cursor-pointer object-cover flex-shrink-0"
+                @click="imgDetail = item.image_url; isShowIImage = true;"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-sm">{{ item.name }}</div>
+                <div class="text-xs mt-1 truncate">
+                  <a :href="item.shareable_link" target="_blank" class="text-blue-500 hover:underline">{{ item.branch_channel_name }}</a>
+                  &middot; {{ item.branch_channel_channel }}
+                </div>
+                <div class="mt-1">
+                  <span v-if="item.in_stock" class="text-green-500 text-xs font-medium">Aktif</span>
+                  <span v-else class="text-red-500 text-xs font-medium">Tidak Aktif</span>
+                </div>
+                <div class="text-sm mt-1">
+                  {{ $toIDR(item.price) }}<span v-if="item.selling_price"> &middot; Jual: {{ $toIDR(item.selling_price) }}</span>
+                </div>
+                <div v-if="!item.in_stock" class="text-xs text-gray-500 mt-1">
+                  Terakhir aktif: {{ $moment(item.last_not_active_at).format("D MMM YYYY, HH:mm") }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- DESKTOP: tabel -->
+        <div class="table-responsive hidden lg:block">
           <table class="table-auto w-full">
             <thead>
               <tr class="border-b">
