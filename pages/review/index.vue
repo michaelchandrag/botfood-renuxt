@@ -179,7 +179,7 @@
           </div>
           <div class="flex flex-wrap -mx-3">
             <div
-              class="w-full xl:w-6/12 lg:w-6/12 sm:w-12/12 p-2 cursor-pointer items-center flex flex-row gap-3"
+              class="w-full xl:w-6/12 lg:w-6/12 sm:w-12/12 p-2 cursor-pointer items-center flex flex-row flex-wrap lg:flex-nowrap gap-3"
             >
               <div
                 @click.prevent="
@@ -394,7 +394,7 @@
           </div>
           <div class="flex flex-wrap -mx-3">
             <div
-              class="w-full xl:w-12/12 lg:w-12/12 sm:w-12/12 p-2 cursor-pointer items-center flex flex-row gap-3"
+              class="w-full xl:w-12/12 lg:w-12/12 sm:w-12/12 p-2 cursor-pointer items-center flex flex-row flex-wrap lg:flex-nowrap gap-3"
             >
               <div
                 @click.prevent="
@@ -540,7 +540,7 @@
           </div>
           <div class="flex flex-wrap -mx-3">
             <div
-              class="w-full xl:w-12/12 lg:w-12/12 sm:w-12/12 p-2 cursor-pointer items-center flex flex-row gap-3"
+              class="w-full xl:w-12/12 lg:w-12/12 sm:w-12/12 p-2 cursor-pointer items-center flex flex-row flex-wrap lg:flex-nowrap gap-3"
             >
               <div
                 @click.prevent="
@@ -645,8 +645,80 @@
             </div>
           </div>
           <div class="mt-6">
-            <div class="table-responsive">
-              <table class="table-auto w-full">
+            <!-- MOBILE: tampilan kartu (tabel disembunyikan < lg) -->
+            <div class="lg:hidden">
+              <div v-if="listLoading" class="space-y-3">
+                <div v-for="n in 5" :key="n" class="h-32 bg-gray-100 rounded-fds animate-pulse"></div>
+              </div>
+              <div v-else-if="!data.reviews || data.reviews.length <= 0" class="text-center text-gray-400 py-8">
+                Tidak ada ulasan
+              </div>
+              <div v-else class="space-y-3">
+                <div
+                  v-for="(review, index) in data.reviews"
+                  :key="index"
+                  class="border border-gray-200 rounded-fds p-4"
+                >
+                  <div class="flex justify-between items-start gap-2">
+                    <div class="font-semibold text-sm">
+                      {{ review.branch_channel_name }} - {{ review.branch_channel_channel }}
+                    </div>
+                    <div
+                      class="cursor-pointer h-6 w-6 flex-shrink-0 flex items-center justify-center rounded-md border-2"
+                      :class="review.is_reviewed == 1 ? 'border-green-food bg-green-200' : 'border-gray-500'"
+                      @click.prevent="submitReviewed(review)"
+                    >
+                      <i v-if="review.is_reviewed == 1" class="fas text-green-food fa-check text-xs"></i>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 mt-2">
+                    <img
+                      v-for="n in 5"
+                      :key="n"
+                      :src="n <= review.rating ? require('~/assets/png/star.png') : require('~/assets/png/star_empty.png')"
+                      style="width: 14px; height: 14px;"
+                    />
+                  </div>
+                  <div class="text-xs text-gray-500 mt-2">
+                    Diulas: {{ $moment(review.created_at).format("DD-MMM-YYYY H:s") }}<br />
+                    Pesanan: {{ review.ordered_at ? $moment(review.ordered_at).format("DD-MMM-YYYY H:s") : "-" }}
+                  </div>
+                  <div class="text-sm mt-2">
+                    <span class="text-gray-400">Item:</span> {{ review.item_name ? review.item_name : "-" }}
+                  </div>
+                  <div class="text-sm mt-2">{{ review.comment ? review.comment : "-" }}</div>
+                  <div v-if="formatTags(review.tags)" class="text-xs text-gray-500 mt-2">
+                    Tag: {{ formatTags(review.tags) }}
+                  </div>
+                  <div v-if="review.images && review.images.length" class="flex flex-wrap gap-2 mt-3">
+                    <img
+                      v-for="(foto, fi) in review.images"
+                      :key="fi"
+                      :src="foto"
+                      alt=""
+                      style="width: 60px; height: 60px;"
+                      class="rounded-md cursor-pointer object-cover"
+                      @click="ShowModal(foto)"
+                    />
+                  </div>
+                  <div class="mt-3">
+                    <span v-if="!allowedToReply(review)" class="text-sm">
+                      <span class="text-gray-400">Balasan:</span> {{ review.merchant_reply ? review.merchant_reply : "-" }}
+                    </span>
+                    <button
+                      v-else
+                      class="rounded py-2 px-3 border-2 border-indigo-800 bg-blue-200 text-black focus:outline-none text-sm"
+                      @click.prevent="handleMerchantReply(review)"
+                    >
+                      <span>Balas ></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- DESKTOP: tabel -->
+            <div class="table-responsive hidden lg:block">
+              <table class="table-auto w-full review-table">
                 <thead class="border-b">
                   <tr>
                     <th
@@ -817,7 +889,7 @@
                       {{ review.item_name ? review.item_name : "-" }}
                     </td>
                     <td class="text-center text-left p-4">
-                      {{ review.comment ? review.comment : "-" }}
+                      <div class="review-comment" :title="review.comment">{{ review.comment ? review.comment : "-" }}</div>
                     </td>
                     <td class="text-center text-left p-4">
                       <span v-if="!allowedToReply(review)">
@@ -1373,6 +1445,18 @@ export default {
 };
 </script>
 <style>
+.review-table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+.review-comment {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .dialog {
   position: fixed;
   top: 0px;
