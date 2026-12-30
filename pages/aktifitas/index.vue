@@ -341,7 +341,7 @@
         if(!from_pagination) await this.initPagination(true);
 
         var this_endpoint = `me/activity/warning_item_list?page=${this.pagination.page}&data=${this.pagination.limit}`;
-        this_endpoint = `${this_endpoint}&date=${this.filter.date}&branch_channel_name=${this.filter.outlet}&item_name=${this.filter.item}&branch_channel_channel=${this.filter.channel}&n_reason=${this.filter.reason}`;
+        this_endpoint = `${this_endpoint}&date=${encodeURIComponent(this.filter.date)}&branch_channel_name=${encodeURIComponent(this.filter.outlet)}&item_name=${encodeURIComponent(this.filter.item)}&branch_channel_channel=${encodeURIComponent(this.filter.channel)}&n_reason=${encodeURIComponent(this.filter.reason)}`;
         if(this.filter.reason_key) this_endpoint += `&reason=${encodeURIComponent(this.filter.reason_key)}`;
 
         await this.sleep(100);
