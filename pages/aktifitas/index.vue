@@ -26,85 +26,27 @@
                 </div>
               </div>
             </div>
-            <div class="relative cursor-pointer">
-              <div id="channel-option" @click.prevent="handleDropdownCustom('channel-option')" class="border flex py-2 px-4 border-gray-300 rounded-lg w-full focus:outline-none bg-white">
-                <div class="flex-auto text-sm truncate min-w-0">
-                  <span>{{ (!label_filter.channel) ? 'Semua Channel' : label_filter.channel }}</span>
-                </div>
-                <div><svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
-                </svg></div>
-              </div>
-              <div data-parent="channel-option" class="is-dropdown z-50 absolute w-full shadow-lg rounded-lg border border-2 border-gray-200 hidden bg-white">
-                <ul class="py-2 text-sm text-gray-700 text-left">
-                  <li v-for="channel in channels">
-                    <a href="#" @click.prevent="handleSelectFilter('channel', channel.key)" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">{{channel.text}}</a>
-                  </li>
-                  <li>
-                    <a href="#" @click.prevent="handleSelectFilter('channel')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">Semua Channel</a>
-                  </li>
-                </ul>
-              </div>
+            <div class="relative">
+              <select v-model="filter.channel" class="w-full border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none bg-white">
+                <option value="">Semua Channel</option>
+                <option v-for="channel in channels" :key="channel.key" :value="channel.key">{{ channel.text }}</option>
+              </select>
             </div>
-            <div class="relative cursor-pointer">
-              <div id="reason-option" @click.prevent="handleDropdownCustom('reason-option')"  class="border flex py-2 px-4 border-gray-300 rounded-lg w-full focus:outline-none bg-white">
-                <div class="flex-auto text-sm truncate min-w-0">
-                  <span>{{ (!label_filter.reason) ? 'Semua Status' : label_filter.reason }}</span>
-                </div>
-                <div><svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
-                </svg></div>
-              </div>
-              <div data-parent="reason-option" class="is-dropdown z-50 absolute w-full shadow-lg rounded-lg border border-2 border-gray-200 hidden bg-white">
-                <ul class="py-2 text-sm text-gray-700 text-left">
-                  <li>
-                    <a href="#" @click.prevent="handleSelectFilter('reason', 0, 'Dengan Alasan')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">Dengan Alasan</a>
-                  </li>
-                  <li>
-                    <a href="#" @click.prevent="handleSelectFilter('reason', 1, 'Tanpa Alasan')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">Tanpa Alasan</a>
-                  </li>
-                  <li>
-                    <a href="#" @click.prevent="handleSelectFilter('reason')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">Semua Status</a>
-                  </li>
-                </ul>
-              </div>
+            <div class="relative">
+              <select v-model="filter.reason" class="w-full border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none bg-white">
+                <option :value="''">Semua Status</option>
+                <option :value="0">Dengan Alasan</option>
+                <option :value="1">Tanpa Alasan</option>
+              </select>
             </div>
-            <!-- Filter Alasan (dari API /reasons) -->
-            <div class="relative cursor-pointer">
-              <div id="reason_key-option" @click.prevent="handleDropdownCustom('reason_key-option')" class="border flex py-2 px-4 border-gray-300 rounded-lg w-full focus:outline-none bg-white">
-                <div class="flex-auto text-sm truncate">
-                  <span>{{ (!label_filter.reason_key) ? 'Semua Alasan' : label_filter.reason_key }}</span>
-                </div>
-                <div><svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
-                </svg></div>
-              </div>
-              <div data-parent="reason_key-option" class="is-dropdown z-50 absolute w-full shadow-lg rounded-lg border border-2 border-gray-200 hidden bg-white" style="max-height:300px; overflow-y:auto;">
-                <ul class="py-2 text-sm text-gray-700 text-left">
-                  <li>
-                    <a href="#" @click.prevent="handleSelectFilter('reason_key')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">Semua Alasan</a>
-                  </li>
-                  <li v-for="r in reasons" :key="r.key">
-                    <a href="#" @click.prevent="handleSelectFilter('reason_key', r.key, r.text)" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 font-normal">{{ r.text }}</a>
-                  </li>
-                </ul>
-              </div>
+            <div class="relative">
+              <select v-model="filter.reason_key" class="w-full border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none bg-white">
+                <option value="">Semua Alasan</option>
+                <option v-for="r in reasons" :key="r.key" :value="r.key">{{ r.text }}</option>
+              </select>
             </div>
-            <div class="relative cursor-pointer">
-              <div id="date-option" @click.prevent="handleDropdownCustom('date-option')" class="border flex py-2 px-4 border-gray-300 rounded-lg w-full focus:outline-none bg-white">
-                <div class="flex-auto text-sm truncate min-w-0">
-                  <span>{{filter.date}}</span>
-                </div>
-                <div><svg class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path>
-                </svg></div>
-              </div>
-              <div data-parent="date-option" class="is-dropdown z-50 absolute right-0 hidden">
-                <client-only>
-                  <date-picker class="text-sm" format="YYYY-MM-DD" :inline="true"
-                  :maxDate="new Date()" v-model="filter_date" autoclose="true" :disabledDates="{from: new Date()}" />
-                </client-only>
-              </div>
+            <div class="relative">
+              <input v-model="filter.date" type="date" :max="today" class="w-full border border-gray-300 rounded-lg py-2 px-3 text-sm focus:outline-none bg-white">
             </div>
             <div class="filter-actions">
               <div class="flex gap-2">
